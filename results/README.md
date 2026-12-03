@@ -141,8 +141,6 @@ may predate the workflow's path migration.
 
 - `gtdbtk.bac120.classify.tree` and `gtdbtk.ar53.classify.tree`: exported
   GTDB-Tk classification trees for bacterial and archaeal MAGs, respectively.
-- `pipeline_overview.svg`: overview diagram of genome reconstruction and
-  downstream profiling.
 
 ## Linking tables
 
