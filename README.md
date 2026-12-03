@@ -19,7 +19,25 @@ OPH Slurm cluster. Bioinformatics tools run in Apptainer containers.
 
 Individual assemblies, multisample binning of individual assemblies, and
 biome coassemblies contribute to the MAG catalogue.
-See the [workflow diagram](results/pipeline_overview.svg).
+![Workflow overview](docs/pipeline_overview.svg)
+
+## MAG reconstruction strategy
+
+The workflow combines complementary assembly and binning strategies, informed
+by two recent benchmarking studies. Han et al. (2025) motivated the use of
+multi-sample binning; Kim et al. (2026) informed the choice of binners and
+the evaluation of bin refinement and genome quality.
+
+- Individual assemblies: COMEBin (single-sample), SemiBin2 and VAMB
+  (multi-sample coverage within each biome).
+- Biome coassemblies: COMEBin and SemiBin2.
+- Refinement and quality control: DAS Tool, CheckM2 and GUNC, followed by
+  dereplication with dRep.
+
+**References**
+
+- Han, H., Wang, Z. & Zhu, S. (2025). [Benchmarking metagenomic binning tools on real datasets across sequencing platforms and binning modes](https://doi.org/10.1038/s41467-025-57957-6). *Nature Communications*, 16, 2865.
+- Kim, J. et al. (2026). [Comprehensive benchmarking of metagenomic binning tools reveals key factors for improved genome recovery](https://doi.org/10.1038/s41467-026-71521-w). *Nature Communications*, 17, 3467.
 
 ## Configuration
 
@@ -47,6 +65,7 @@ not with `sbatch submit.sh`.
 ## Structure and outputs
 
 - `Snakefile`, `rules/`, `scripts/`: workflow and postprocessing.
+- `docs/`: environment setup and workflow diagram.
 - `data/`: raw reads and intermediate outputs; ignored by Git.
 - `results/`: exported tables, metadata and figures for downstream analyses.
   See the [data dictionary](results/README.md).
