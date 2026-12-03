@@ -137,6 +137,13 @@ order and source paths; `distance.mat.labels.txt` lists sample labels.
 Source paths in existing label files reflect the run that produced them and
 may predate the workflow's path migration.
 
+## Additional files
+
+- `gtdbtk.bac120.classify.tree` and `gtdbtk.ar53.classify.tree`: exported
+  GTDB-Tk classification trees for bacterial and archaeal MAGs, respectively.
+- `pipeline_overview.svg`: overview diagram of genome reconstruction and
+  downstream profiling.
+
 ## Linking tables
 
 - Join `mags_abundance.tsv` to `gtdbtk_summary.tsv` on `mag_id`; exclude the
